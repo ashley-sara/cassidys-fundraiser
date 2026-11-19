@@ -253,7 +253,7 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
   height:14px;border-radius:999px;background:var(--linen);border:1px solid var(--paper-line);
   margin:1.1rem 0 .5rem;overflow:hidden;
 }
-.hours-fill{height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--forest))}
+.hours-fill{height:100%;width:69%;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--forest))}
 
 .rotations{display:grid;grid-template-columns:1fr;gap:1rem;margin:2.25rem auto 0}
 @media (min-width:760px){ .rotations{grid-template-columns:repeat(3,1fr)} }
@@ -262,6 +262,8 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
   padding:1.4rem 1.35rem;box-shadow:0 4px 16px rgba(47,74,56,.06);
 }
 .rotation.done{background:var(--sage-light);border-color:var(--sage)}
+.rotation.now{background:var(--rose-light);border-color:var(--rose);box-shadow:var(--shadow)}
+.rotation.now li::before{content:"▸";color:var(--clay);font-weight:700}
 .rotation-stage{
   font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   color:var(--clay);margin-bottom:.15rem;
@@ -540,15 +542,15 @@ footer a{color:var(--rose-light)}
 <section id="update" class="alt" aria-labelledby="update-h">
   <div class="wrap update-wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Internship Update · October 2026</span>
-      <h2 id="update-h">Halfway Up the Mountain</h2>
-      <p>Cassidy is officially halfway through her internship at Golisano Children's Hospital. Here's where she's been — and where she's headed next.</p>
+      <span class="eyebrow">Internship Update · November 2026</span>
+      <h2 id="update-h">Into the Final Five Weeks</h2>
+      <p>Cassidy has finished six of her seven rotations at Golisano Children's Hospital. She's now back in the Pediatric ICU for the last stretch of her internship.</p>
     </div>
 
     <div class="hours-card reveal reveal-d1">
-      <div class="hours-figure"><span>300</span> hours down</div>
-      <div class="hours-track" role="img" aria-label="300 of 600 internship hours complete"><div class="hours-fill"></div></div>
-      <div class="hours-sub">300 to go · 600 total</div>
+      <div class="hours-figure"><span>11</span> weeks down</div>
+      <div class="hours-track" role="img" aria-label="11 of 16 internship weeks complete"><div class="hours-fill"></div></div>
+      <div class="hours-sub">5 to go · 16 weeks total</div>
     </div>
 
     <div class="rotations">
@@ -561,25 +563,25 @@ footer a{color:var(--rose-light)}
           <li>Radiology</li>
         </ul>
       </div>
-      <div class="rotation reveal reveal-d2">
-        <p class="rotation-stage">Next Three Weeks</p>
-        <h4>Up Next</h4>
+      <div class="rotation done reveal reveal-d2">
+        <p class="rotation-stage">Completed</p>
+        <h4>Next Three Rotations</h4>
         <ul>
           <li>Emergency Department</li>
           <li>General Inpatient Unit</li>
           <li>Hematology/Oncology &amp; Epilepsy</li>
         </ul>
       </div>
-      <div class="rotation reveal reveal-d3">
-        <p class="rotation-stage">Final Five Weeks</p>
-        <h4>Back Where She Started</h4>
+      <div class="rotation now reveal reveal-d3">
+        <p class="rotation-stage">Happening Now</p>
+        <h4>Final Five Weeks</h4>
         <ul>
           <li>Pediatric ICU — putting everything she's learned into practice</li>
         </ul>
       </div>
     </div>
 
-    <p class="update-quote reveal reveal-d2">"300 hours down, 300 to go!" 💙</p>
+    <p class="update-quote reveal reveal-d2">Back where she started — this time as the one bringing the comfort. 💙</p>
 
     <div class="update-photos reveal reveal-d3">
       <img class="tall" src="cassidy-update-badge.jpg" alt="Cassidy wearing her Child Life Intern badge at Golisano Children's Hospital">
