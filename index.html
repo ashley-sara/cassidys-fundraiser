@@ -77,7 +77,7 @@ section{padding:4.5rem 0}
 @media (max-width:760px){ .nav-links a:not(.btn){display:none} }
 .hero{position:relative;overflow:hidden;padding:5.5rem 0 0;background:linear-gradient(180deg,#FDF9F1 0%, #F6EFE0 45%, #E9EEDF 100%);text-align:center}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{margin:.75rem auto .9rem;max-width:18ch}
+.hero h1{margin:.75rem auto .9rem;max-width:18ch;text-wrap:balance}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(20px);animation:wordUp .6s ease forwards}
 @keyframes wordUp{to{opacity:1;transform:none}}
 .hero .sub{max-width:56ch;margin:0 auto 1rem;font-size:1.15rem;opacity:0;animation:wordUp .7s ease .8s forwards}
@@ -90,6 +90,18 @@ section{padding:4.5rem 0}
 @keyframes sunPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.15);opacity:1}}
 @media (max-width:760px){ .sun{width:70px;height:70px;top:30px;right:4%} }
 .hero-mountains{display:block;width:100%;margin-top:-140px;position:relative;z-index:1}
+/* Hero: photo alongside the copy once there's room for two columns */
+.hero-layout{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center}
+@media (min-width:900px){
+  .hero{padding:4.25rem 0 0}
+  .hero-layout{grid-template-columns:1.04fr .96fr;gap:3rem;text-align:center}
+  .hero-cta{gap:.65rem}
+  .hero-photo{width:min(400px,100%);margin:0 auto}
+  /* the note no longer needs to clear a photo stacked beneath it */
+  .hero-note{margin-bottom:.5rem}
+  /* less overlap so the mountains don't ride up into the copy column */
+  .hero-mountains{margin-top:-90px}
+}
 @media (max-width:640px){ .hero-mountains{margin-top:-80px} }
 .trail{stroke-dashoffset:200;animation:trailDraw 3s ease 1.4s forwards}
 @keyframes trailDraw{to{stroke-dashoffset:0}}
@@ -342,6 +354,8 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 #update .section-head p{max-width:60ch}
 
 .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+/* the badge still life runs full width under the two portraits */
+.final-grid img:last-child{grid-column:1 / -1;aspect-ratio:3/2;object-position:50% 45%}
 .final-grid img{
   width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:4px solid #fff;
   box-shadow:var(--shadow);cursor:zoom-in;display:block;
@@ -487,7 +501,8 @@ summary{display:flex;align-items:center}
 
 <header class="hero" id="top">
   <div class="sun" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap hero-layout">
+   <div class="hero-text">
     <span class="hand" style="opacity:0;animation:wordUp .6s ease .1s forwards;display:inline-block">She made it all the way to the top. 🌼</span>
     <h1 id="hero-title">She Completed the Climb</h1>
     <p class="sub">Cassidy has finished all 600 hours of her Fall 2026 Child Life internship at Golisano Children's Hospital of Buffalo.</p>
@@ -498,6 +513,7 @@ summary{display:flex;align-items:center}
       <a class="btn btn-outline" href="#story">Read Her Story</a>
     </div>
     <p class="hero-note">Every gift helped carry her there — and still does. 🌷</p>
+   </div>
     <div class="hero-photo"><img src="cassidy-final-shirt.jpg" alt="Cassidy in her hand-painted Child Life wildflower shirt, wearing her hospital badge on her last day" style="width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:inherit"></div>
   </div>
   <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -567,7 +583,6 @@ summary{display:flex;align-items:center}
     </blockquote>
       <figure class="final-gallery">
         <div class="final-grid">
-          <img src="cassidy-final-shirt.jpg" alt="Cassidy in a hand-painted Child Life wildflower shirt with her hospital badge">
           <img src="cassidy-final-dove.jpg" alt="Cassidy holding a white dove in the hospital lobby">
           <img src="cassidy-final-window.jpg" alt="Cassidy smiling with the Buffalo skyline through the hospital window behind her">
           <img src="cassidy-final-badge.jpg" alt="Cassidy's hospital badge and keys, turned in on her last day">
