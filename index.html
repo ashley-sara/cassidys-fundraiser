@@ -297,15 +297,6 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
   font-family:var(--font-hand);font-size:1.4rem;color:var(--clay);margin:0;
 }
 @media (max-width:560px){ .her-words{padding:2rem 1.25rem 1.5rem} }
-.badge-closer{max-width:420px;margin:2.5rem auto 0;text-align:center}
-.badge-closer img{
-  width:100%;border-radius:var(--radius);border:5px solid #fff;
-  box-shadow:var(--shadow);cursor:zoom-in;display:block;
-}
-.badge-closer figcaption{
-  font-family:var(--font-hand);font-size:1.4rem;color:var(--clay);margin-top:.9rem;line-height:1.35;
-}
-@media (max-width:560px){ .badge-closer img{border-width:3px} }
 .rotation.now li::before{content:"▸";color:var(--clay);font-weight:700}
 .rotation-stage{
   font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
@@ -328,27 +319,33 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
   font-family:var(--font-hand);font-size:1.5rem;color:var(--clay);line-height:1.45;
   text-align:center;max-width:46ch;margin:2.25rem auto 0;
 }
-/* Completion photos: one matched set of 4:5 portraits */
-.update-photos{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;
-  max-width:800px;margin:2.25rem auto 0;
+/* Completion: her words with the photos flush alongside */
+.words-and-photos{
+  display:grid;grid-template-columns:1fr;gap:1.6rem;
+  align-items:start;max-width:var(--maxw);margin:2.5rem auto 0;
 }
-.update-photos img{
+@media (min-width:920px){
+  .words-and-photos{grid-template-columns:1.08fr .92fr;gap:2rem;align-items:stretch}
+  /* let the quote card fill the column height so both sides line up */
+  .words-and-photos .her-words{display:flex;flex-direction:column;justify-content:center;height:100%}
+}
+.words-and-photos .her-words{max-width:none;margin:0}
+
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.final-grid img{
   width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:4px solid #fff;
   box-shadow:var(--shadow);cursor:zoom-in;display:block;
   transition:transform .3s ease, box-shadow .3s ease;
 }
-.update-photos img:hover{transform:translateY(-5px) rotate(-.7deg);box-shadow:0 16px 36px rgba(47,74,56,.18)}
-
-/* Mobile: swipeable strip, so the third photo is never orphaned */
-@media (max-width:700px){
-  .update-photos{
-    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-    gap:.8rem;margin:2rem -1.25rem 0;padding:.25rem 1.25rem .75rem;
-    max-width:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  }
-  .update-photos::-webkit-scrollbar{display:none}
-  .update-photos img{flex:0 0 76%;max-width:300px;scroll-snap-align:center;border-width:3px}
+.final-grid img:hover{transform:translateY(-5px) rotate(-.7deg);box-shadow:0 16px 36px rgba(47,74,56,.18)}
+.final-gallery{margin:0}
+.final-gallery figcaption{
+  font-family:var(--font-hand);font-size:1.32rem;color:var(--clay);
+  text-align:center;margin-top:.9rem;line-height:1.35;
+}
+@media (max-width:560px){
+  .final-grid{gap:.7rem}
+  .final-grid img{border-width:3px}
 }
 
 .progress-wrap{max-width:720px;margin:2rem auto 0}
@@ -522,23 +519,23 @@ footer a{color:var(--rose-light)}
       </div>
     </div>
 
-    <blockquote class="her-words reveal reveal-d2">
+    <div class="words-and-photos reveal reveal-d2">
+      <blockquote class="her-words">
       <p class="lede">"Today I walked out of the hospital as a Child Life Specialist."</p>
       <p>I don't think there's any feeling in the world quite like this. This experience has taught me so much, but most of all, that this is what I am meant to do. I have so many words, and none, all at the same time.</p>
       <p>So I'll just say this: thank you. Thank you to all the people who have poured into me, who have helped make this dream a reality. Thank you for believing in me, for supporting me, and for making the chronically ill girl inside of me feel like somebody.</p>
       <p>It is an honor to spend my life pouring into others as you all have done for me. I've got everything.</p>
       <p class="attrib">— Cassidy 💙</p>
     </blockquote>
-
-    <figure class="badge-closer reveal reveal-d3">
-      <img src="cassidy-final-badge.jpg" alt="Cassidy's hospital badge and keys, turned in on her last day">
-      <figcaption>Badge turned in. Dream completed. 💙</figcaption>
-    </figure>
-
-    <div class="update-photos reveal reveal-d3">
-      <img src="cassidy-final-shirt.jpg" alt="Cassidy in a hand-painted Child Life wildflower shirt with her hospital badge">
-      <img src="cassidy-final-dove.jpg" alt="Cassidy holding a white dove in the hospital lobby">
-      <img src="cassidy-final-window.jpg" alt="Cassidy smiling with the Buffalo skyline through the hospital window behind her">
+      <figure class="final-gallery">
+        <div class="final-grid">
+          <img src="cassidy-final-shirt.jpg" alt="Cassidy in a hand-painted Child Life wildflower shirt with her hospital badge">
+          <img src="cassidy-final-dove.jpg" alt="Cassidy holding a white dove in the hospital lobby">
+          <img src="cassidy-final-window.jpg" alt="Cassidy smiling with the Buffalo skyline through the hospital window behind her">
+          <img src="cassidy-final-badge.jpg" alt="Cassidy's hospital badge and keys, turned in on her last day">
+        </div>
+        <figcaption>Badge turned in. Dream completed. 💙</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1462,7 +1459,7 @@ document.querySelectorAll(".js-copy-link").forEach(b=>{
     });
   });
 
-  document.querySelectorAll(".gift-img img:not([data-gallery]), .story-photos img, .story-inline-photo img, .sold-mini-img img, .buffalo-photos img, .update-photos img, .badge-closer img").forEach(img=>{
+  document.querySelectorAll(".gift-img img:not([data-gallery]), .story-photos img, .story-inline-photo img, .sold-mini-img img, .buffalo-photos img, .final-grid img").forEach(img=>{
     img.style.cursor = "zoom-in";
     img.addEventListener("click", e=>{
       e.preventDefault(); e.stopPropagation();
