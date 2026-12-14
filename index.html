@@ -263,6 +263,49 @@ a.card:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 }
 .rotation.done{background:var(--sage-light);border-color:var(--sage)}
 .rotation.now{background:var(--rose-light);border-color:var(--rose);box-shadow:var(--shadow)}
+.hours-card.complete{background:linear-gradient(160deg,#fff,var(--sage-light));border-color:var(--sage)}
+.complete-badge{
+  display:inline-block;background:var(--forest);color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;margin-bottom:.8rem;
+}
+.hours-card.complete .hours-fill{width:100%}
+.update-message{
+  max-width:60ch;margin:2.25rem auto 0;
+}
+.update-message p{margin:0 auto 1rem;text-align:center}
+.update-message p:last-child{margin-bottom:0}
+.update-message .closer{
+  font-family:var(--font-hand);font-size:1.75rem;color:var(--clay);line-height:1.35;margin-top:1.5rem;
+}
+/* Cassidy's own words */
+.her-words{
+  max-width:62ch;margin:2.5rem auto 0;background:#fff;
+  border:1px solid var(--paper-line);border-radius:var(--radius);
+  padding:2.5rem 2rem 2rem;box-shadow:var(--shadow);position:relative;text-align:center;
+}
+.her-words::before{
+  content:"";display:block;width:54px;height:3px;border-radius:3px;margin:0 auto 1.5rem;
+  background:linear-gradient(90deg,var(--rose),var(--lavender));
+}
+.her-words .lede{
+  font-family:var(--font-head);font-size:clamp(1.3rem,3.4vw,1.75rem);color:var(--forest);
+  line-height:1.3;font-weight:600;margin:0 auto 1.4rem;max-width:22ch;
+}
+.her-words p{font-size:1.02rem;line-height:1.72;margin:0 auto 1rem;max-width:58ch}
+.her-words p:last-of-type{margin-bottom:1.4rem}
+.her-words .attrib{
+  font-family:var(--font-hand);font-size:1.4rem;color:var(--clay);margin:0;
+}
+@media (max-width:560px){ .her-words{padding:2rem 1.25rem 1.5rem} }
+.badge-closer{max-width:420px;margin:2.5rem auto 0;text-align:center}
+.badge-closer img{
+  width:100%;border-radius:var(--radius);border:5px solid #fff;
+  box-shadow:var(--shadow);cursor:zoom-in;display:block;
+}
+.badge-closer figcaption{
+  font-family:var(--font-hand);font-size:1.4rem;color:var(--clay);margin-top:.9rem;line-height:1.35;
+}
+@media (max-width:560px){ .badge-closer img{border-width:3px} }
 .rotation.now li::before{content:"▸";color:var(--clay);font-weight:700}
 .rotation-stage{
   font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
@@ -398,15 +441,15 @@ footer a{color:var(--rose-light)}
   <div class="sun" aria-hidden="true"></div>
   <div class="wrap">
     <span class="hand" style="opacity:0;animation:wordUp .6s ease .1s forwards;display:inline-block">She kept going. Now help her take the final step.</span>
-    <h1 id="hero-title">Help Cassidy Complete the Climb</h1>
-    <p class="sub">Support Cassidy as she moves to Buffalo, New York, for her Fall 2026 Child Life internship at Golisano Children's Hospital.</p>
-    <p class="support-line">After years of overcoming chronic illness and preparing for this career, Cassidy is one step away from becoming the kind of support she once needed.</p>
+    <h1 id="hero-title">She Completed the Climb</h1>
+    <p class="sub">Cassidy has finished all 600 hours of her Fall 2026 Child Life internship at Golisano Children's Hospital of Buffalo.</p>
+    <p class="support-line">After years of overcoming chronic illness and working toward this career, she is now the kind of support she once needed. Her fundraiser is still closing the gap on what those sixteen unpaid weeks cost.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="https://account.venmo.com/u/Heather-Robertson-47" target="_blank" rel="noopener">Donate Now</a>
       <a class="btn btn-rose" href="#sponsor">Sponsor Her for a Day</a>
       <a class="btn btn-outline" href="#story">Read Her Story</a>
     </div>
-    <p class="hero-note">Every gift helps Cassidy take one step closer. 🌷</p>
+    <p class="hero-note">Every gift helped carry her there — and still does. 🌷</p>
     <div class="hero-photo"><img src="cassidy-hero.jpg" alt="Cassidy smiling outdoors" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div>
   </div>
   <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -467,7 +510,7 @@ footer a{color:var(--rose-light)}
         <div class="story-section reveal reveal-d1">
           <h3>Why She Needs Support</h3>
           <p>This opportunity came sooner than expected, before Cassidy could build savings. It was too important to walk away from.</p>
-          <p>Moving across the country comes with real costs: travel, housing, groceries, and daily needs. <strong>Your support helps carry Cassidy up this final stretch.</strong></p>
+          <p>Moving across the country came with real costs: travel, housing, groceries, and daily needs. <strong>Your support helped carry Cassidy the whole way up.</strong></p>
         </div>
       </div>
     </div>
@@ -521,10 +564,10 @@ footer a{color:var(--rose-light)}
           <p><strong>2 final interviews.</strong></p>
           <p><strong>1 offer.</strong></p>
           <p style="margin-top:1.5rem">Golisano Children's Hospital of Buffalo selected Cassidy. This is a highly respected stand-alone children's hospital with a dedicated Child Life team.</p>
-          <p style="margin-top:1rem;padding:1rem;background:var(--sage-light);border-radius:12px"><strong>Like most Child Life internships, this position is unpaid — and housing is not provided.</strong> Cassidy will complete 600 clinical hours while covering all of her own living costs. That's why every bit of support matters.</p>
+          <p style="margin-top:1rem;padding:1rem;background:var(--sage-light);border-radius:12px"><strong>Like most Child Life internships, this position was unpaid — and housing was not provided.</strong> Cassidy completed all 600 clinical hours while covering her own living costs across the country. That's why every bit of support still matters.</p>
         </div>
         <div class="reveal reveal-d2" style="margin:1.75rem auto 0;text-align:center">
-          <p>This internship is the final step in Cassidy's training before certification. It will give her 16 weeks of supervised clinical experience and help her move from student to professional.</p>
+          <p>This internship is the final step in Cassidy's training before certification. It gave her 16 weeks of supervised clinical experience and carried her from student to professional.</p>
         </div>
       </div>
 
@@ -542,20 +585,21 @@ footer a{color:var(--rose-light)}
 <section id="update" class="alt" aria-labelledby="update-h">
   <div class="wrap update-wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Internship Update · November 2026</span>
-      <h2 id="update-h">Into the Final Five Weeks</h2>
-      <p>Cassidy has finished six of her seven rotations at Golisano Children's Hospital. She's now back in the Pediatric ICU for the last stretch of her internship.</p>
+      <span class="eyebrow">Internship Complete · December 2026</span>
+      <h2 id="update-h">She Made It</h2>
+      <p>Cassidy has finished all 600 hours of her Child Life internship at Golisano Children's Hospital. She's on her way home — and she has something to say.</p>
     </div>
 
-    <div class="hours-card reveal reveal-d1">
-      <div class="hours-figure"><span>11</span> weeks down</div>
-      <div class="hours-track" role="img" aria-label="11 of 16 internship weeks complete"><div class="hours-fill"></div></div>
-      <div class="hours-sub">5 to go · 16 weeks total</div>
+    <div class="hours-card complete reveal reveal-d1" id="complete-card">
+      <span class="complete-badge">Internship Complete</span>
+      <div class="hours-figure"><span>600</span> hours</div>
+      <div class="hours-track" role="img" aria-label="All 600 internship hours complete"><div class="hours-fill"></div></div>
+      <div class="hours-sub">16 weeks · 7 rotations · 100%</div>
     </div>
 
     <div class="rotations">
       <div class="rotation done reveal reveal-d1">
-        <p class="rotation-stage">Completed</p>
+        <p class="rotation-stage">Complete</p>
         <h4>First Three Rotations</h4>
         <ul>
           <li>Pediatric ICU</li>
@@ -564,7 +608,7 @@ footer a{color:var(--rose-light)}
         </ul>
       </div>
       <div class="rotation done reveal reveal-d2">
-        <p class="rotation-stage">Completed</p>
+        <p class="rotation-stage">Complete</p>
         <h4>Next Three Rotations</h4>
         <ul>
           <li>Emergency Department</li>
@@ -572,21 +616,32 @@ footer a{color:var(--rose-light)}
           <li>Hematology/Oncology &amp; Epilepsy</li>
         </ul>
       </div>
-      <div class="rotation now reveal reveal-d3">
-        <p class="rotation-stage">Happening Now</p>
+      <div class="rotation done reveal reveal-d3">
+        <p class="rotation-stage">Complete</p>
         <h4>Final Five Weeks</h4>
         <ul>
-          <li>Pediatric ICU — putting everything she's learned into practice</li>
+          <li>Pediatric ICU — where she started, and where she finished</li>
         </ul>
       </div>
     </div>
 
-    <p class="update-quote reveal reveal-d2">Back where she started — this time as the one bringing the comfort. 💙</p>
+    <blockquote class="her-words reveal reveal-d2">
+      <p class="lede">"Today I walked out of the hospital as a Child Life Specialist."</p>
+      <p>I don't think there's any feeling in the world quite like this. This experience has taught me so much, but most of all, that this is what I am meant to do. I have so many words, and none, all at the same time.</p>
+      <p>So I'll just say this: thank you. Thank you to all the people who have poured into me, who have helped make this dream a reality. Thank you for believing in me, for supporting me, and for making the chronically ill girl inside of me feel like somebody.</p>
+      <p>It is an honor to spend my life pouring into others as you all have done for me. I've got everything.</p>
+      <p class="attrib">— Cassidy 💙</p>
+    </blockquote>
+
+    <figure class="badge-closer reveal reveal-d3">
+      <img src="cassidy-final-badge.jpg" alt="Cassidy's hospital badge and keys, turned in on her last day">
+      <figcaption>Badge turned in. Dream completed. 💙</figcaption>
+    </figure>
 
     <div class="update-photos reveal reveal-d3">
-      <img class="tall" src="cassidy-update-badge.jpg" alt="Cassidy wearing her Child Life Intern badge at Golisano Children's Hospital">
-      <img class="tall" src="cassidy-update-scrubs.jpg" alt="Cassidy in scrubs during her Child Life internship">
-      <img class="wide" src="cassidy-update-buffalo.jpg" alt="View of downtown Buffalo from Golisano Children's Hospital">
+      <img class="tall" src="cassidy-final-shirt.jpg" alt="Cassidy in a hand-painted Child Life wildflower shirt with her hospital badge">
+      <img class="tall" src="cassidy-final-window.jpg" alt="Cassidy smiling with the Buffalo skyline through the hospital window behind her">
+      <img class="wide" src="cassidy-final-dove.jpg" alt="Cassidy holding a white dove in the hospital lobby">
     </div>
   </div>
 </section>
@@ -1066,10 +1121,10 @@ footer a{color:var(--rose-light)}
 <section class="final-cta" aria-labelledby="final-h">
   <div class="wrap reveal">
     <svg class="divider" viewBox="0 0 130 24" aria-hidden="true"><line x1="0" y1="12" x2="46" y2="12" stroke="#9CAE8C" stroke-width="2"/><circle cx="65" cy="12" r="6" fill="#D8A49B"/><circle cx="65" cy="12" r="2.4" fill="#FBF7EF"/><line x1="84" y1="12" x2="130" y2="12" stroke="#9CAE8C" stroke-width="2"/></svg>
-    <h2 id="final-h" style="margin-top:1rem">Help Cassidy Take the Final Step</h2>
+    <h2 id="final-h" style="margin-top:1rem">She Took the Final Step</h2>
     <p style="margin:0 auto">Cassidy has spent years preparing for this moment. She has lived through the kind of fear, pain, and uncertainty that many children face in medical settings.</p>
-    <p style="margin:1rem auto 0">Now, she is ready to turn that experience into care, comfort, and advocacy for others.</p>
-    <p class="hand" style="margin-top:1.5rem">Your support helps her get to Buffalo, complete her internship, and carry this kindness forward. 🌸</p>
+    <p style="margin:1rem auto 0">Now she is doing exactly that — and she carried every bit of your kindness into that hospital with her.</p>
+    <p class="hand" style="margin-top:1.5rem">Thank you for helping her get there. 🌸</p>
     <div class="hero-cta">
       <a class="btn btn-primary js-petal" href="https://account.venmo.com/u/Heather-Robertson-47" target="_blank" rel="noopener">Donate Now</a>
       <a class="btn btn-rose" href="#gifts">Shop Handmade Gifts</a>
@@ -1386,7 +1441,7 @@ document.querySelectorAll(".js-copy-link").forEach(b=>{
     });
   });
 
-  document.querySelectorAll(".gift-img img:not([data-gallery]), .story-photos img, .story-inline-photo img, .sold-mini-img img, .buffalo-photos img, .update-photos img").forEach(img=>{
+  document.querySelectorAll(".gift-img img:not([data-gallery]), .story-photos img, .story-inline-photo img, .sold-mini-img img, .buffalo-photos img, .update-photos img, .badge-closer img").forEach(img=>{
     img.style.cursor = "zoom-in";
     img.addEventListener("click", e=>{
       e.preventDefault(); e.stopPropagation();
